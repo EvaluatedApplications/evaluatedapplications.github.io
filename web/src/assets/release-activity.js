@@ -73,43 +73,39 @@ function showError(text) {
   document.getElementById('ra-error-text').textContent = text || '';
 }
 
-// ---- colour: one stop of the site's rainbow per package ----
-// The seven stops are the site's --spectrum-1 to --spectrum-7 (SiteKit/tokens/brand-ea.css). Each package takes a
-// point on that gradient, spaced evenly in PACKAGE_IDS order, so a package keeps its colour while the list is unchanged.
+// ---- colour: each package takes its designated colour from the site palette ----
+// SiteKit/tokens/brand-ea.css gives every non-foundation package its own token (--c-tracer, --c-holodb and so on).
+// The foundation packages (Phasor and EvalApp) are the undispersed beam, the whole --spectrum gradient. Prose is the
+// hard-edged chord of HoloDb and AlgFormer, as on the rest of the site. A package with no token on the site
+// (HoloGenome, Blazier, and any package not listed here) uses the neutral ink colour.
 
-function hexToRgb(hex) {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return null;
-  return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
-}
+const TOKEN_OF = {
+  'EvaluatedApplications.Tracer': '--c-tracer',
+  'EvaluatedApplications.HoloVoxel': '--c-holovoxel',
+  'EvaluatedApplications.HoloDb.Client': '--c-holodb-client',
+  'EvaluatedApplications.HoloDb.Protocol': '--c-holodb-protocol',
+  'EvaluatedApplications.HoloDb': '--c-holodb',
+  'EvaluatedApplications.AlgFormer': '--c-algformer',
+  'EvaluatedApplications.AlgFormer.Gpu': '--c-algformer-gpu',
+  'EvaluatedApplications.EvalApp.Neural': '--c-evalapp-neural',
+};
+const FOUNDATION = ['EvaluatedApplications.Phasor', 'EvaluatedApplications.EvalApp'];
 
-function spectrumStops() {
-  const style = getComputedStyle(document.documentElement);
-  const stops = [];
-  for (let i = 1; i <= 7; i++) {
-    const rgb = hexToRgb(style.getPropertyValue('--spectrum-' + i));
-    if (rgb) stops.push(rgb);
-  }
-  return stops.length >= 2 ? stops : [[139, 125, 255], [192, 125, 255]];
-}
-
-function sampleSpectrum(stops, t) {
-  const pos = t * (stops.length - 1);
-  const i = Math.min(stops.length - 2, Math.floor(pos));
-  const f = pos - i;
-  const a = stops[i];
-  const b = stops[i + 1];
-  return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(', ') + ')';
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
 function assignColours() {
-  const stops = spectrumStops();
-  const n = PACKAGE_IDS.length;
-  PACKAGE_IDS.forEach((id, i) => {
-    state.colour.set(id, sampleSpectrum(stops, n > 1 ? i / (n - 1) : 0));
+  PACKAGE_IDS.forEach((id) => {
+    let colour;
+    if (FOUNDATION.includes(id)) colour = cssVar('--spectrum');
+    else if (id === 'EvaluatedApplications.Prose') {
+      colour = 'linear-gradient(180deg, ' + cssVar('--c-holodb') + ' 0 50%, ' + cssVar('--c-algformer') + ' 50% 100%)';
+    } else if (TOKEN_OF[id]) colour = cssVar(TOKEN_OF[id]);
+    else colour = cssVar('--ink-faint');
+    state.colour.set(id, colour || '#8b7dff');
   });
 }
-
 // ---- fetch: the registration index, following paged results ----
 
 async function getJson(url) {
