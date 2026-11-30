@@ -1,0 +1,60 @@
+/* Release activity (/release-activity/): weekday-by-hour grid, weekly bars and the release table.
+   Markup: web/src/templates/release-activity.mjs. Behaviour: web/src/assets/release-activity.js (served unminified).
+   Band colours are the site spectrum (--spectrum-1..7), read by the script; no colour is set here. */
+
+.ra select,.ra input{font:inherit;font-size:var(--fs-sm);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:10px;padding:6px 10px;min-height:36px}
+.ra select:focus-visible,.ra input:focus-visible,.ra button:focus-visible,.ra-cell:focus-visible,.ra-wk:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ra label{font-size:var(--fs-sm);color:var(--ink-soft)}
+.ra-controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3)}
+.ra-status{font-family:var(--mono);font-size:var(--fs-sm);color:var(--ink-faint);margin:0 0 var(--sp-2)}
+.ra-status:empty{display:none}
+.ra-error{margin:0 0 var(--sp-3);display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
+.ra-error[hidden]{display:none}
+.ra-error p{margin:0;color:var(--ink)}
+.ra-block{margin:0 0 var(--sp-5)}
+.ra-h{font-size:var(--fs-lg);margin:0 0 var(--sp-2)}
+
+/* legend: swatch and package name, same colours as the bands */
+.ra-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);list-style:none;margin:0 0 var(--sp-2);padding:0;font-size:var(--fs-sm);color:var(--ink-soft);font-family:var(--mono)}
+.ra-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:var(--sp-1);vertical-align:-1px}
+
+/* weekday by hour grid */
+.ra-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:var(--sp-2)}
+.ra-grid{border-collapse:separate;border-spacing:3px;min-width:760px;font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-faint)}
+.ra-grid th{font-weight:500;text-align:center;padding:0;min-width:28px}
+.ra-grid tbody th{text-align:right;padding-right:var(--sp-1);color:var(--ink-soft);min-width:0;white-space:nowrap}
+.ra-cell{position:relative;width:28px;height:30px;padding:0;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;text-align:center;vertical-align:middle;color:var(--ink);font-family:var(--mono);font-size:var(--fs-xs)}
+.ra-stack{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:3px;overflow:hidden}
+.ra-band{display:block;flex:1 1 0;min-height:0}
+.ra-n{position:relative;display:block;line-height:28px;font-weight:700;color:#050608}
+
+/* releases per week */
+.ra-chart{display:flex;align-items:stretch;gap:var(--sp-1);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:var(--sp-2);overflow-x:auto}
+.ra-yaxis{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-faint);padding:18px 0 22px;min-width:2.2em}
+.ra-weeks{display:flex;align-items:stretch;gap:4px;min-width:0}
+.ra-wk{flex:0 0 34px;display:flex;flex-direction:column;align-items:center}
+.ra-wk-n{font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-soft);height:18px;line-height:18px}
+.ra-wk-track{height:150px;width:100%;display:flex;align-items:flex-end}
+.ra-wk-bar{position:relative;display:flex;flex-direction:column;width:100%;overflow:hidden;border-radius:4px 4px 0 0;min-height:0}
+.ra-wk-lbl{font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-faint);height:22px;line-height:22px;white-space:nowrap}
+
+/* every release */
+.ra-table-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-2)}
+.ra-table-head .ra-h{margin:0}
+.ra-search{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+.ra-search input{min-width:14em}
+.ra-count{font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-faint)}
+.ra-table-wrap{max-height:460px;overflow:auto}
+.ra-table thead th{position:sticky;top:0;z-index:1}
+.ra-table td{font-family:var(--mono);font-size:var(--fs-xs);white-space:nowrap}
+.ra-table tr[hidden]{display:none}
+
+/* source and fetch time, under the page's last block */
+.ra-foot{border-top:1px solid var(--border);padding-top:var(--sp-2);margin-top:var(--sp-4);font-family:var(--mono);font-size:var(--fs-sm);color:var(--ink-faint)}
+.ra-foot p{margin:0 0 var(--sp-1)}
+.ra-foot p:empty{display:none}
+
+@media (max-width:640px){
+  .ra-table td{white-space:normal}
+  .ra-table-wrap{max-height:none}
+}

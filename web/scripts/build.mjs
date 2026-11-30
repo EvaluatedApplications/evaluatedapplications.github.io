@@ -24,6 +24,7 @@ import partner from '../src/templates/partner.mjs';
 import licence from '../src/templates/licence.mjs';
 import aiDeclaration from '../src/templates/ai-declaration.mjs';
 import ai from '../src/templates/ai.mjs';
+import releaseActivity from '../src/templates/release-activity.mjs';
 import about from '../src/templates/about.mjs';
 import demo from '../src/templates/demo.mjs';
 import notFound from '../src/templates/404.mjs';
@@ -93,6 +94,8 @@ async function main() {
   const sizes = {};
   sizes['assets/ea.css'] = write('assets/ea.css', css);   // the legacy /assets/site.css stays for the tool shells (CUTOVER.md)
   sizes['assets/site.js'] = write('assets/site.js', minJs(siteJs));
+  // the release page script is served as written (readable on purpose; its header says what it fetches)
+  sizes['assets/release-activity.js'] = write('assets/release-activity.js', fs.readFileSync(path.join(WEB, 'src', 'assets', 'release-activity.js'), 'utf8'));
   const diaDir = path.join(WEB, 'src', 'assets', 'diagrams');
   for (const f of fs.readdirSync(diaDir)) sizes['assets/diagrams/' + f] = write('assets/diagrams/' + f, minJs(fs.readFileSync(path.join(diaDir, f), 'utf8')));
   const gamesDir = path.join(WEB, 'src', 'assets', 'games');
@@ -117,7 +120,7 @@ async function main() {
   for (const e of ctx.evidence) pages.push(evidenceT.record(ctx, e));
   pages.push(researchIndex(ctx));
   for (const r of ctx.research) if (r.status === 'migrated') pages.push(researchArticle(ctx, r));
-  pages.push(partner(ctx), about(ctx), licence(ctx), ai(ctx), aiDeclaration(ctx), notFound(ctx));
+  pages.push(partner(ctx), about(ctx), licence(ctx), ai(ctx), aiDeclaration(ctx), releaseActivity(ctx), notFound(ctx));
 
   const urls = new Set();
   for (const pg of pages) {
