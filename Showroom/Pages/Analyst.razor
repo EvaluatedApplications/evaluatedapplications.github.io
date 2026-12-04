@@ -109,10 +109,8 @@
         </div>
 
         <div class="cost">
-            <div class="cost-line"><span>A cloud warehouse to profile this</span><span class="them">~$@_bqCost.ToString("F4")</span></div>
-            <div class="cost-line"><span>Here, in your browser</span><span class="us">$0.0000</span></div>
             <p class="privacy">A real SQL database compiled to your browser did every count, distinct, min/max and group-by.
-                Open your network tab &mdash; nothing left your device.</p>
+                Open your network tab &mdash; your own file never leaves your device. (The built-in sample datasets are fetched from data.cityofnewyork.us.)</p>
         </div>
 
         <div class="drillbar">
@@ -456,7 +454,7 @@
     double _progress; string _phase = "";
     string _format = "";
     long _rows;
-    double _ms, _queryMs, _loadRate, _bqCost;
+    double _ms, _queryMs, _loadRate;
     List<Col> _cols = new();
     List<Entity> _entities = new();
     List<Flag> _flags = new();
@@ -693,8 +691,6 @@
 
             swAll.Stop();
             _ms = swAll.Elapsed.TotalMilliseconds;
-            long bytes = (long)_rows * names.Count * 12 * 4;
-            _bqCost = bytes / (double)(1L << 40) * 6.25;
             _progress = 1; _done = true;
         }
         catch (Exception ex) { _error = "Something went wrong: " + ex.Message; }

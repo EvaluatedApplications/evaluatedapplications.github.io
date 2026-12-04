@@ -210,7 +210,7 @@ public static class HoloDbManualPageSpec
 
       <h2 id="browser">Running in the browser</h2>
       <p>HoloDb is pure managed .NET, so it compiles to WebAssembly and runs client-side with no server. Open the in-memory
-        engine, load data, and query it — nothing leaves the device. The <a href="/tools/analyst">Analyst tool</a> on this site
+        engine, load data, and query it — your own file never leaves your device. The <a href="/tools/analyst">Analyst tool</a> on this site
         is exactly that: a real HoloDb, in your browser tab, profiling and querying whatever you paste in.</p>
 
       <h2 id="networked">Networked (client/server)</h2>

@@ -296,7 +296,7 @@ public static class HoloDbHubPageSpec
             new[]
             {
                 new ToolCardSpec("The Analyst", "/tools/analyst", "live", null,
-                    "Any data — a CSV, a log, JSON lines — loads into a <strong>real HoloDb running entirely in the browser tab</strong> (compiled to WebAssembly, nothing leaves the device), which profiles it and opens a live SQL prompt. The same real engine as the benchmarks above — running on WASM's interpreted runtime today, not the same speed as those native numbers, honestly.",
+                    "Any data — a CSV, a log, JSON lines — loads into a <strong>real HoloDb running entirely in the browser tab</strong> (compiled to WebAssembly; your own file never leaves your device), which profiles it and opens a live SQL prompt. The same real engine as the benchmarks above — running on WASM's interpreted runtime today, not the same speed as those native numbers, honestly.",
                     "Open The Analyst →", "var(--c-holodb)"),
             }, omitGridWrapper: true) with { LeadingCommentHtml = "<!-- TRY IT LIVE -->" })
         .Section(SectionSpec.CardGrid(
@@ -341,7 +341,7 @@ public static class HoloDbHubPageSpec
                     OmitCatStyle: true,
                     PreBodyHtml: "<div class=\"snip\"><code>docker run -p 5432:5432 -v holodb-data:/data \\\n  ghcr.io/evaluatedapplications/holodb:latest --token s3cret</code></div>"),
                 new CardSpec("In the browser (WebAssembly)",
-                    "The in-memory engine is pure managed .NET, so it compiles to WebAssembly and runs client-side — the <a href=\"/tools/analyst\">Analyst tool</a> is a real HoloDb in a browser tab, nothing leaving the device. Ideal for local/offline analytics and \"your data stays with you\" apps.",
+                    "The in-memory engine is pure managed .NET, so it compiles to WebAssembly and runs client-side — the <a href=\"/tools/analyst\">Analyst tool</a> is a real HoloDb in a browser tab, and your own file never leaves your device. Ideal for local/offline analytics and \"your data stays with you\" apps.",
                     OmitCatStyle: true),
             },
             limHtml: "The Docker image is rebuilt from source and published as <code>:latest</code> (and <code>:&lt;version&gt;</code>) on every release, so <code>:latest</code> is always the current engine.",

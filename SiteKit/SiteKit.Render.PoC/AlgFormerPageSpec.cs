@@ -50,14 +50,6 @@ public static class AlgFormerPageSpec
                 new ToolCardSpec("Prism", "/tools/prism", "live", "AlgFormer",
                     "Chat with a real, point-in-time copy of our trained checkpoint — then look under the hood\n          at every layer and pass it resonated through, live, per character it writes back.",
                     "Open Prism →", "var(--c-algformer)"),
-                new ToolCardSpec("The Creature", "/tools/creature", "live", "AlgFormer · Tracer",
-                    "Raise a small creature that learns to navigate a world you draw. A holographic transformer\n          for its brain, our pathfinder for its feet — it starts clueless and gets better as you watch.",
-                    "Open The Creature →",
-                    "linear-gradient(90deg, var(--c-algformer) 0%, var(--c-algformer) 50%, var(--c-tracer) 50%, var(--c-tracer) 100%)",
-                    "var(--c-algformer)"),
-                new ToolCardSpec("The Forecaster", "/tools/forecaster", "live", "AlgFormer",
-                    "Watch a holographic transformer learn to call the next move on a real hourly stock price\n          tape — direction and rough size, training live in your tab as it watches more history go by.",
-                    "Open The Forecaster →", "var(--c-algformer)"),
             }))
         .Section(SectionSpec.Prose(
             "The problem it solves", "a real transformer, no native runtime",

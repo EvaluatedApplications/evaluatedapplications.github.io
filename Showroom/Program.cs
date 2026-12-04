@@ -38,9 +38,9 @@ builder.Services.AddScoped<CouncilWebData>();
 // The visitor's records-request tray (items ticked on the council pages). Lives for the page load; nothing is stored or sent.
 builder.Services.AddScoped<FoiTray>();
 
-// The Plenum's clock: a service so a proof can drive time by hand (Services/Plenum/PlenumClock.cs).
+// The relay clock: a service so a proof can drive time by hand (Services/Plenum/PlenumClock.cs). Shared by the Doctrine duel and lane lobbies.
 builder.Services.AddSingleton<ShowroomPlenum.IPlenumClock, ShowroomPlenum.StopwatchPlenumClock>();
-// The Plenum's message relay (MQTT over a secure WebSocket). It connects only when a visitor opens the Duel lobby; the address is
+// The message relay (MQTT over a secure WebSocket). It connects only when a visitor opens a Doctrine lobby; the address is
 // window.EA_PLENUM_RELAY in wwwroot/index.html.
 builder.Services.AddSingleton<ShowroomPlenum.IPlenumRelayFactory, ShowroomPlenum.MqttWsRelayFactory>();
 
