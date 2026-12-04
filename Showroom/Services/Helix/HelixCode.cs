@@ -9,7 +9,7 @@ namespace HelixDemo;
 public static class HelixCode
 {
     public const string Package = "EvaluatedApplications.HoloGenome";
-    public const string PackageVersion = "0.2.0";     // keep equal to Showroom.csproj; HelixProof fails if it differs
+    public const string PackageVersion = "0.2.2";     // keep equal to Showroom.csproj; HelixProof fails if it differs
 
     static readonly Dictionary<string, string> Cache = new();
 

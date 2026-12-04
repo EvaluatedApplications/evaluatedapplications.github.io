@@ -45,7 +45,7 @@
     else
     {
     <div class="dropzone @(_busy ? "busy" : "")">
-        <InputFile OnChange="OnFile" class="file-input" accept=".csv,.tsv,.tab,.txt,.log,.json" disabled="@_busy" />
+        <InputFile OnChange="OnFile" class="file-input" accept=".csv,.tsv,.tab,.txt,.log,.json" disabled="@_busy" aria-label="Choose a data file to profile" />
         <div class="dz-inner">
             <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 16V4" /><path d="M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
@@ -78,7 +78,7 @@
 
     <details class="paste-wrap">
         <summary>…or paste data instead</summary>
-        <textarea class="paste" @bind="Text" @bind:event="oninput" rows="7" disabled="@_busy"
+        <textarea class="paste" aria-label="Paste data to profile" @bind="Text" @bind:event="oninput" rows="7" disabled="@_busy"
                   placeholder="Paste a CSV, a log file, JSON lines, transactions, anything…"></textarea>
     </details>
 
@@ -338,7 +338,7 @@
                 <button class="suggest" @onclick="() => RunSql(sug.Sql)" disabled="@_replBusy">@sug.Label</button>
             }
         </div>
-        <textarea class="sql" @bind="_sql" @bind:event="oninput" rows="3" spellcheck="false" disabled="@_replBusy"></textarea>
+        <textarea class="sql" aria-label="SQL query" @bind="_sql" @bind:event="oninput" rows="3" spellcheck="false" disabled="@_replBusy"></textarea>
         <div class="controls">
             <button class="go" @onclick="() => RunSql()" disabled="@_replBusy">@(_replBusy ? "Running…" : "Run query")</button>
             @if (_replRan && _replError is null) { <span class="hint">@_replTotal.ToString("N0") rows in @_replMs.ToString("F2") ms</span> }

@@ -43,7 +43,7 @@
     else
     {
     <div class="dropzone @(_busy ? "busy" : "")">
-        <InputFile OnChange="OnFile" class="file-input" accept=".txt,.md,.text,.log" disabled="@_busy" />
+        <InputFile OnChange="OnFile" class="file-input" accept=".txt,.md,.text,.log" disabled="@_busy" aria-label="Choose a text file to mine" />
         <div class="dz-inner">
             <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 16V4" /><path d="M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
@@ -56,7 +56,7 @@
 
     <details class="paste-wrap" open="@(_fileName is null)">
         <summary>…or paste text instead</summary>
-        <textarea class="paste" @bind="Text" @bind:event="oninput" rows="9" disabled="@_busy"
+        <textarea class="paste" aria-label="Paste text to mine" @bind="Text" @bind:event="oninput" rows="9" disabled="@_busy"
                   placeholder="Paste a book chapter, a transcript, your own writing — the bigger the better…"></textarea>
     </details>
 
@@ -232,7 +232,7 @@
                         <span>@FmtBytes(b.Bytes)</span>
                         @if (!string.IsNullOrEmpty(b.Note)) { <span class="pr-out-note">@b.Note</span> }
                     </div>
-                    <textarea class="pr-out-text" readonly rows="9" spellcheck="false">@b.Text</textarea>
+                    <textarea class="pr-out-text" readonly aria-label="Generated text" rows="9" spellcheck="false">@b.Text</textarea>
                     <div class="pr-out-actions">
                         <button class="ghost" type="button" @onclick="() => CopyBlock(b)">@(_copiedTitle == b.Title ? "Copied!" : "Copy")</button>
                         <button class="ghost" type="button" @onclick="() => DownloadBlock(b)">↓ Download .txt</button>
